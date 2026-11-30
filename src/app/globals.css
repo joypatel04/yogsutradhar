@@ -1,26 +1,103 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Darkroom palette — every tone from a silver-gelatin darkroom.
+   Colour appears once per page: the safelight. */
+@theme {
+  --color-ink: #0a0a0a;
+  --color-shadow: #161616;
+  --color-rule: #2a2a2a;
+  --color-rule-strong: #3a3a3a;
+  --color-halide: #8c8c8c;
+  --color-halide-dark: #6b6b6b;
+  --color-silver: #bdbdba;
+  --color-contact: #d9d9d6;
+  --color-baryta: #f3f2ee;
+  --color-safelight: #c1121f;
+
+  --font-display: var(--font-instrument-serif), Georgia, serif;
+  --font-sans: var(--font-geist), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-sanskrit: var(--font-tiro), serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-baryta);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    font-family: var(--font-sans);
+  }
+  ::selection {
+    background: var(--color-baryta);
+    color: var(--color-ink);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Mono caps label used across the site */
+  .label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .display {
+    font-family: var(--font-display);
+    letter-spacing: -0.035em;
+    font-weight: 400;
+  }
+  .link-underline {
+    text-decoration: underline 1px;
+    text-underline-offset: 6px;
+    transition: text-underline-offset 0.3s ease;
+  }
+  .link-underline:hover {
+    text-underline-offset: 9px;
+  }
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Hero "breath": ambient light swells for 4s, settles for 6s */
+@keyframes breathe {
+  0% {
+    opacity: 0.55;
+  }
+  40% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0.55;
+  }
+}
+.breathe {
+  animation: breathe 10s ease-in-out infinite;
+}
+
+/* Until Motion hydrates, hide its targets (class set by an inline head script,
+   removed by Motion or by a 3.5s fallback, so content is never stranded). */
+.motion-pending [data-reveal],
+.motion-pending [data-word],
+.motion-pending [data-develop] {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .breathe {
+    animation: none;
+  }
 }
