@@ -15,7 +15,7 @@ values (get_jsx / get_computed_styles), never from screenshots.
 - No fees/payment wording anywhere ("fees on WhatsApp", "no payment online", "pay directly").
   WhatsApp *booking* CTAs are fine.
 - He is **not teaching online** right now: no online classes, tabs or "studio or online" copy.
-- Only real facts: 900+ hr TTC; in Mysore since 2023 under Acharya Vijay Kumar; Gokulam, Mysore.
+- Only real facts: several teacher trainings in Rishikesh (never show training hours — Jayraj prefers not); in Mysore since 2023 under Acharya Vijay Kumar; Gokulam, Mysore.
   Never reuse old placeholder stats (12 years, 3500+, RYT 500, Goa).
 - About headline: "From the Himalayas to Mysore." Section name: "Teachings".
 - Schedule = fixed weekly list from `src/content/site.ts`, footer line "Schedule subject to change".
