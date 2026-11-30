@@ -102,7 +102,7 @@ export default function AboutPage() {
               </h2>
             </div>
             <p className="label max-w-[320px] leading-[18px] tracking-[0.14em] text-halide-dark lg:text-right" data-reveal>
-              Teacher trainings in Rishikesh · Ashtanga Vinyasa · Hatha
+              Trained in Rishikesh &amp; Mysore · Ashtanga Vinyasa · Hatha
             </p>
           </div>
           <ol className="grid grid-cols-1 border-t border-ink sm:grid-cols-2 lg:grid-cols-5">
