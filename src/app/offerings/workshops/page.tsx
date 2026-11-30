@@ -47,7 +47,7 @@ export default function WorkshopsPage() {
         <section className="flex flex-col gap-8 px-6 pb-14 pt-20 lg:flex-row lg:items-end lg:justify-between lg:px-14 lg:pb-16 lg:pt-28">
           <div className="flex flex-col gap-6">
             <p className="label text-halide" data-reveal>
-              Workshops — {String(sessions.length).padStart(2, "0")} every weekend
+              Workshops — Every Saturday &amp; Sunday
             </p>
             <h1 data-words className="display text-[72px] leading-[0.9] sm:text-[112px] lg:text-[152px] lg:leading-[136px]">
               <Words text="Go" /> <Words text="deeper." className="italic text-halide" />

@@ -21,10 +21,7 @@ function OfferRow({ o }: { o: Offer }) {
   return (
     <article id={o.id} className="flex scroll-mt-24 flex-col gap-4 border-t border-rule py-8" data-reveal>
       <div className="flex items-baseline justify-between gap-6">
-        <div className="flex items-baseline gap-5">
-          <span className="w-7 shrink-0 font-mono text-xs tracking-[0.12em] text-halide">{o.num}</span>
-          <h3 className="text-[22px] leading-8 lg:text-[26px]">{o.title}</h3>
-        </div>
+        <h3 className="text-[22px] leading-8 lg:text-[26px]">{o.title}</h3>
         {o.cta.external ? (
           <a href={o.cta.href} target="_blank" rel="noopener" className={`hidden sm:block ${linkCls}`}>
             {o.cta.label}
@@ -35,8 +32,8 @@ function OfferRow({ o }: { o: Offer }) {
           </Link>
         )}
       </div>
-      <p className="max-w-[640px] pl-12 text-[16px] leading-[25px] text-halide">{o.text}</p>
-      <ul className="flex flex-wrap gap-x-8 gap-y-2 pl-12">
+      <p className="max-w-[640px] text-[16px] leading-[25px] text-halide">{o.text}</p>
+      <ul className="flex flex-wrap gap-x-8 gap-y-2">
         {o.meta.map((m) => (
           <li key={m} className="label tracking-[0.12em] text-contact">
             {m}
@@ -44,11 +41,11 @@ function OfferRow({ o }: { o: Offer }) {
         ))}
       </ul>
       {o.cta.external ? (
-        <a href={o.cta.href} target="_blank" rel="noopener" className={`pl-12 sm:hidden ${linkCls}`}>
+        <a href={o.cta.href} target="_blank" rel="noopener" className={`sm:hidden ${linkCls}`}>
           {o.cta.label}
         </a>
       ) : (
-        <Link href={o.cta.href} className={`pl-12 sm:hidden ${linkCls}`}>
+        <Link href={o.cta.href} className={`sm:hidden ${linkCls}`}>
           {o.cta.label}
         </Link>
       )}
@@ -69,7 +66,7 @@ export default function OfferingsPage() {
         <section className="flex flex-col gap-8 px-6 pb-16 pt-20 lg:flex-row lg:items-end lg:justify-between lg:px-14 lg:pb-20 lg:pt-28">
           <div className="flex flex-col gap-6">
             <p className="label text-halide" data-reveal>
-              Offerings — 05 ways in
+              Offerings — Mysore &amp; beyond
             </p>
             <h1 data-words className="display text-[64px] leading-[0.9] sm:text-[104px] lg:text-[152px] lg:leading-[136px]">
               <Words text="Ways to" /> <Words text="practise." className="italic text-halide" />
