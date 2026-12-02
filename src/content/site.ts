@@ -27,6 +27,7 @@ export const wa = {
   retreat: whatsappWith("Hi Jayraj, I'd like to invite you to teach a retreat or workshop with our community."),
   notSure: whatsappWith("Hi Jayraj, I'm not sure which class is right for me. Could you help me choose?"),
   saveMat: whatsappWith("Hi Jayraj, I'd like to save a mat for a class this week."),
+  pranayama: whatsappWith("Hi Jayraj, I'd like to learn Pranayama and Chanting with you. How can I join?"),
   workshop: whatsappWith("Hi Jayraj, I'd like to join one of your weekend workshops. Which one would you recommend for me?"),
 };
 /** Kept for older imports; the general enquiry message. */
@@ -34,19 +35,20 @@ export const whatsappUrl = wa.general;
 export const instagramUrl = `https://www.instagram.com/${contact.instagram}/`;
 export const mapsUrl = "https://www.google.com/maps/search/?api=1&query=Anokhi+Garden+Gokulam+Mysuru";
 
-// Gallery is hidden until there are enough photos; add { label: "Gallery", href: "/gallery" } back then.
 export const navLinks = [
   { label: "About", href: "/about" },
   { label: "Offerings", href: "/offerings" },
+  { label: "Gallery", href: "/gallery" },
   { label: "Contact", href: "/contact" },
 ];
 
 export const practices = [
   { num: "i.", name: "Ashtanga Vinyasa", tag: "Mysore tradition" },
-  { num: "ii.", name: "Hatha foundations", tag: "Group" },
+  { num: "ii.", name: "Hatha Yoga", tag: "Group" },
   { num: "iii.", name: "Inversions & backbends", tag: "Group" },
   { num: "iv.", name: "Hip opening", tag: "Group" },
   { num: "v.", name: "Private one-to-one", tag: "In Mysore" },
+  { num: "vi.", name: "Pranayama & Chanting", tag: "Within classes" },
 ];
 
 type Slot = { time: string; title: string };

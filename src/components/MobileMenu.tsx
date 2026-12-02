@@ -35,9 +35,22 @@ export default function MobileMenu() {
         aria-expanded={open}
         aria-controls="mobile-menu"
         onClick={() => setOpen((v) => !v)}
-        className="relative z-50 font-mono text-[12px] uppercase leading-4 tracking-[0.14em] text-baryta"
+        aria-label={open ? "Close menu" : "Open menu"}
+        className="relative z-50 -mr-2 flex h-11 w-11 items-center justify-center text-baryta"
       >
-        {open ? "Close" : "Menu"}
+        {/* Two fine lines (the lower one shorter) that cross into an X when open */}
+        <span aria-hidden className="relative block h-[10px] w-[26px]">
+          <span
+            className={`absolute right-0 top-0 h-[1.5px] w-full bg-current transition-transform duration-300 ease-out ${
+              open ? "translate-y-[4.25px] rotate-45" : ""
+            }`}
+          />
+          <span
+            className={`absolute bottom-0 right-0 h-[1.5px] bg-current transition-all duration-300 ease-out ${
+              open ? "w-full -translate-y-[4.25px] -rotate-45" : "w-[18px]"
+            }`}
+          />
+        </span>
       </button>
 
       <div

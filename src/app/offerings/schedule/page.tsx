@@ -7,6 +7,7 @@ import Words from "@/components/motion/Words";
 import { DayRow, ColumnHead } from "@/components/sections/WeeklySchedule";
 import { themes } from "@/content/schedule";
 import { contact, weekdayClasses, weekendWorkshops, wa } from "@/content/site";
+import Motion from "@/components/motion/Motion";
 
 export const metadata: Metadata = {
   title: "Weekly Yoga Class Schedule · Gokulam, Mysore",
@@ -109,6 +110,8 @@ export default function SchedulePage() {
         </div>
         <ContactRow className="border-t border-rule" />
       </footer>
+      {/* Last, so the animations start after this page has hydrated */}
+      <Motion />
     </>
   );
 }

@@ -10,7 +10,7 @@ export default function AboutTeaser() {
     >
       <div className="flex flex-1 flex-col gap-8">
         <p className="label text-halide-dark" data-reveal>
-          About — Gujarat · Himalayas · Rishikesh · Mysore
+          About
         </p>
         <h2 id="about-title" data-words className="display text-[52px] leading-[0.95] sm:text-[72px] lg:text-[88px] lg:leading-[84px]">
           <Words text="From the Himalayas" />

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Nav from "@/components/Nav";
 import Words from "@/components/motion/Words";
 import Spotlight from "@/components/motion/Spotlight";
+import HeroVideo from "@/components/motion/HeroVideo";
 import { wa } from "@/content/site";
 
 export default function Hero() {
@@ -17,14 +18,16 @@ export default function Hero() {
           className="absolute inset-0 [mask-image:linear-gradient(180deg,black_55%,transparent_100%)] lg:[mask-image:linear-gradient(90deg,transparent_0%,rgba(0,0,0,0.15)_12%,rgba(0,0,0,0.55)_28%,black_48%)]"
         >
           <Image
-            src="/images/hero-bhujangasana.jpg"
-            alt="Jayraj Jadeja in Bhujangasana, cobra pose, in window light"
+            src="/images/practice-flow-smile.jpg"
+            alt="Jayraj Jadeja smiling at the camera in Vrschikasana"
             fill
             preload
             sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-cover object-[60%_50%]"
+            className="object-cover object-[50%_45%]"
             quality={85}
           />
+          {/* TEST: the still above is the video's first frame, so the clip takes over seamlessly ~1s after landing */}
+          <HeroVideo src="/video/practice-flow.mp4" start={2.6} />
         </div>
         <Spotlight />
         <div className="absolute inset-x-0 bottom-0 h-[240px] bg-linear-to-b from-transparent to-ink/85" />
@@ -37,7 +40,7 @@ export default function Hero() {
           lang="sa"
           data-reveal
           data-delay="0.1"
-          className="font-sanskrit text-[24px] leading-9 text-contact lg:text-[30px] lg:leading-[44px]"
+          className="font-sanskrit text-[16px] leading-6 text-contact lg:text-[18px] lg:leading-[28px]"
         >
           तपस, स्वाध्याय, ईश्वर प्रणिधान
         </p>
@@ -47,12 +50,12 @@ export default function Hero() {
         >
           <Words text="Meditation" />{" "}
           <Words text="through" className="italic text-halide" />{" "}
-          <Words text="movement." />
+          <Words text="Asana." />
         </h1>
         <div className="flex flex-col gap-7 pt-1" data-reveal data-delay="0.9">
           <p className="max-w-[460px] text-[16px] leading-[26px] text-silver lg:text-[17px]">
-            Ashtanga &amp; Hatha yoga in Gokulam, Mysore. Weekday classes, weekend workshops and
-            private sessions.
+            Ashtanga &amp; Hatha yoga in Gokulam, Mysore. Regular classes, workshops and private
+            sessions.
           </p>
           <div className="flex flex-wrap items-stretch gap-3">
             <a

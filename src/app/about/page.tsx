@@ -5,8 +5,9 @@ import Nav from "@/components/Nav";
 import Photo from "@/components/Photo";
 import ContactRow from "@/components/ContactRow";
 import Words from "@/components/motion/Words";
-import { bio, journey, principles } from "@/content/about";
+import { bio /* , journey, principles */ } from "@/content/about";
 import { wa } from "@/content/site";
+import Motion from "@/components/motion/Motion";
 
 export const metadata: Metadata = {
   title: "About · Ashtanga & Hatha Teacher in Mysore",
@@ -49,7 +50,7 @@ export default function AboutPage() {
 
         <div className="relative z-10 mt-[44svh] flex max-w-[640px] flex-col gap-7 lg:mt-0 lg:pb-6">
           <p className="label text-halide" data-reveal data-delay="0.1">
-            About — Gujarat · Himalayas · Rishikesh · Mysore
+            About
           </p>
           <h1 data-words className="display text-[60px] leading-[0.92] sm:text-[96px] lg:text-[120px] lg:leading-[108px]">
             <Words text="From the" />
@@ -59,8 +60,9 @@ export default function AboutPage() {
             <Words text="to Mysore." className="italic text-halide" />
           </h1>
           <p className="max-w-[420px] text-[17px] leading-[27px] text-silver" data-reveal data-delay="0.9">
-            A mountaineer first. His practice began with Bhakti and Karma yoga at home, found its body
-            on Himalayan trails, and is still being refined every morning in Mysore.
+            Rooted in Bhakti and Karma yoga from childhood, his practice deepened in the Himalayas and
+            Rishikesh, and is refined every morning in Mysore, where he teaches asana alongside
+            pranayama and chanting.
           </p>
         </div>
       </header>
@@ -90,7 +92,8 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* Journey */}
+        {/* HIDDEN FOR REVIEW: "The path so far" + "How he teaches" sections. Delete the comment markers to bring them back.
+        
         <section aria-labelledby="journey-title" className="flex flex-col gap-14 bg-baryta px-6 py-24 text-ink lg:px-14 lg:pb-[140px] lg:pt-[120px]">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="flex flex-col gap-5">
@@ -122,7 +125,7 @@ export default function AboutPage() {
           </ol>
         </section>
 
-        {/* Approach */}
+        
         <section aria-labelledby="approach-title" className="flex flex-col gap-12 px-6 pb-24 pt-28 lg:flex-row lg:items-start lg:gap-24 lg:px-14 lg:pb-[120px] lg:pt-[140px]">
           <div className="flex flex-col gap-6 lg:w-[600px] lg:shrink-0">
             <p className="label text-halide" data-reveal>
@@ -153,11 +156,13 @@ export default function AboutPage() {
           </ol>
         </section>
 
+        */}
+
         {/* Plates strip */}
         <section className="grid gap-4 px-6 pb-24 lg:grid-cols-[2fr_1fr] lg:px-14 lg:pb-[140px]">
           <Photo
             src="/images/teachings-leading-the-room.jpg"
-            alt="Jayraj leading a class in Navasana on a sunlit balcony"
+            alt="Jayraj leading a class in Urdhva Prasarita on a sunlit balcony"
             caption="Leading the room"
             frameClassName="aspect-[3/2] lg:aspect-auto lg:h-[460px]"
             position="50% 40%"
@@ -201,6 +206,8 @@ export default function AboutPage() {
         </div>
         <ContactRow className="border-t border-rule" />
       </footer>
+      {/* Last, so the animations start after this page has hydrated */}
+      <Motion />
     </>
   );
 }

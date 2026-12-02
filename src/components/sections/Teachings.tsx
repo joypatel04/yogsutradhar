@@ -32,9 +32,9 @@ export default function Teachings() {
 
       <div className="grid gap-4 lg:h-[540px] lg:grid-cols-[1.5fr_1fr]">
         <Photo
-          src="/images/teachings-leading-the-room.jpg"
-          alt="Jayraj leading a class in Navasana on a sunlit balcony"
-          caption="Leading the room"
+          src="/images/gallery-samasthiti.jpg"
+          alt="Jayraj leading a class in Samasthitih"
+          caption="Samasthitih"
           className="lg:h-full"
           frameClassName="aspect-[3/2] lg:aspect-auto lg:flex-1"
           sizes="(min-width: 1024px) 800px, 100vw"
@@ -46,7 +46,7 @@ export default function Teachings() {
             caption="Demonstrating a backbend"
             className="lg:h-full"
             frameClassName="aspect-[3/2] lg:aspect-auto lg:flex-1"
-            position="50% 30%"
+            position="50% 50%"
             sizes="(min-width: 1024px) 520px, 50vw"
           />
           <Photo

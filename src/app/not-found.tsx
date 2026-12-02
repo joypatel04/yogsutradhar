@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Nav from "@/components/Nav";
+import Motion from "@/components/motion/Motion";
 
 export default function NotFound() {
   return (
@@ -14,6 +15,7 @@ export default function NotFound() {
           Back to the home page →
         </Link>
       </main>
+      <Motion />
     </div>
   );
 }

@@ -8,14 +8,45 @@ export const themes = [
   { days: "Sat · Workshop", title: "Ashtanga Transitions", text: "Jump-backs, jump-throughs and the in-between moments that link the Ashtanga series." },
 ];
 
-/** Long-form copy for each weekend workshop, keyed by its title in weekendWorkshops. */
-export const workshopDetails: Record<string, { blurb: string }> = {
+/** Everything shown for each weekend workshop, keyed by its title in weekendWorkshops. */
+export type WorkshopDetail = {
+  blurb: string;
+  heading: string;
+  headingItalic: string;
+  photo: { src: string; alt: string; position?: string };
+  /** optional extra facts shown beside When and Where */
+  level?: string;
+  style?: string;
+};
+
+export const workshopDetails: Record<string, WorkshopDetail> = {
   "Ashtanga Transitions": {
     blurb: "A morning on the moments that link the series: jump-backs, jump-throughs, floating and landing with the breath. Technique, strength drills and plenty of practice.",
+    heading: "Ashtanga,",
+    headingItalic: "between the poses.",
+    photo: { src: "/images/gallery-virabhadrasana-doorway.jpg", alt: "Jayraj Jadeja in Virabhadrasana II, framed by a carved heritage doorway", position: "50% 55%" },
+    level: "Some Ashtanga experience helps",
+    style: "Ashtanga Vinyasa",
   },
-  "Hip Opening": { blurb: "Slow, deep work through the hips and lower back. All levels, with modifications." },
-  "Inversions & Handstands": { blurb: "Core and shoulder strength, wall work, and learning to fall safely." },
-  Backbending: { blurb: "Opening the front body safely, with honest progressions towards deeper backbends." },
+  "Hip Opening": {
+    blurb: "Slow, deep work through the hips and lower back. All levels, with modifications.",
+    heading: "Hip opening,",
+    headingItalic: "slowly.",
+    photo: { src: "/images/gallery-split-class.jpg", alt: "Jayraj demonstrating Hanumanasana", position: "50% 70%" },
+    level: "All levels",
+  },
+  "Inversions & Handstands": {
+    blurb: "Core and shoulder strength, wall work, and learning to fall safely.",
+    heading: "Upside down,",
+    headingItalic: "with control.",
+    photo: { src: "/images/gallery-inversions-class.jpg", alt: "Jayraj giving a handstand demonstration", position: "50% 50%" },
+  },
+  Backbending: {
+    blurb: "Opening the chest, shoulders and spine step by step, with the breath leading each backbend a little deeper.",
+    heading: "Backbending,",
+    headingItalic: "from the heart.",
+    photo: { src: "/images/gallery-dhanurasana-assist.jpg", alt: "Jayraj assisting in Dhanurasana", position: "42% 50%" },
+  },
 };
 
 export const dayNames: Record<string, string> = {

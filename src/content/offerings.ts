@@ -34,9 +34,9 @@ export function offerGroups(): OfferGroup[] {
       titleItalic: "Mysore",
       tag: "A — Studio",
       photo: {
-        src: "/images/offerings-group-class.jpg",
-        alt: "Students resting in a supported pose during a group class at Anokhi Garden",
-        caption: "Anokhi Garden — Gokulam, Mysore",
+        src: "/images/gallery-vrschikasana-demo.jpg",
+        alt: "Jayraj demonstrating Vrschikasana",
+        caption: "Vrschikasana",
       },
       offers: [
         {
@@ -70,10 +70,10 @@ export function offerGroups(): OfferGroup[] {
       titleItalic: "and beyond",
       tag: "B — Private & travel",
       photo: {
-        src: "/images/offerings-utthita-parsvakonasana.jpg",
-        alt: "Jayraj in Utthita Parsvakonasana on a beach",
-        caption: "Utthita Parsvakonasana",
-        position: "50% 55%",
+        src: "/images/gallery-group-brick-1881.jpg",
+        alt: "Jayraj with his students after class",
+        caption: "",
+        position: "57% 50%",
       },
       offers: [
         {

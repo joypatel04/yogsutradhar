@@ -7,7 +7,6 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import { contact, instagramUrl } from "@/content/site";
-import Motion from "@/components/motion/Motion";
 
 const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
@@ -39,7 +38,7 @@ export const metadata: Metadata = {
     type: "website",
     url: siteUrl,
     siteName: "Yogsutradhar",
-    title: "Meditation through movement · Jayraj Jadeja",
+    title: "Meditation through Asana · Jayraj Jadeja",
     description,
     images: [{ url: "/images/hero-bhujangasana.jpg", width: 1600, height: 2000 }],
     locale: "en_IN",
@@ -64,7 +63,7 @@ const jsonLd = {
       email: contact.email,
       telephone: contact.phoneE164,
       sameAs: [instagramUrl],
-      knowsAbout: ["Ashtanga Vinyasa Yoga", "Hatha Yoga", "Inversions", "Backbending", "Hip opening"],
+      knowsAbout: ["Ashtanga Vinyasa Yoga", "Hatha Yoga", "Pranayama", "Chanting", "Inversions", "Backbending", "Hip opening"],
       address: {
         "@type": "PostalAddress",
         addressLocality: "Mysuru",
@@ -111,7 +110,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <Motion />
         {children}
       </body>
     </html>

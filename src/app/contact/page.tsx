@@ -3,6 +3,7 @@ import Nav from "@/components/Nav";
 import ContactRow from "@/components/ContactRow";
 import Words from "@/components/motion/Words";
 import { contact, instagramUrl, mapsUrl, wa } from "@/content/site";
+import Motion from "@/components/motion/Motion";
 
 export const metadata: Metadata = {
   title: "Contact · Practise Yoga with Jayraj in Mysore",
@@ -117,6 +118,8 @@ export default function ContactPage() {
       <footer className="flex flex-col px-6 pb-10 lg:px-14">
         <ContactRow className="border-t border-rule" />
       </footer>
+      {/* Last, so the animations start after this page has hydrated */}
+      <Motion />
     </>
   );
 }

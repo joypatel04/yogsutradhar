@@ -8,6 +8,7 @@ import Words from "@/components/motion/Words";
 import JoiningSteps from "@/components/JoiningSteps";
 import { offerGroups, type Offer } from "@/content/offerings";
 import { wa } from "@/content/site";
+import Motion from "@/components/motion/Motion";
 
 export const metadata: Metadata = {
   title: "Offerings · Yoga Classes, Workshops & Private Sessions in Mysore",
@@ -16,10 +17,13 @@ export const metadata: Metadata = {
   alternates: { canonical: "/offerings" },
 };
 
+// These offers share one section; their links land on the section's top, not on their own row.
+const SECTION_ANCHORS = new Set(["private", "retreats"]);
+
 function OfferRow({ o }: { o: Offer }) {
   const linkCls = "label shrink-0 tracking-[0.12em] text-baryta transition-transform hover:translate-x-1";
   return (
-    <article id={o.id} className="flex scroll-mt-24 flex-col gap-4 border-t border-rule py-8" data-reveal>
+    <article id={o.id && !SECTION_ANCHORS.has(o.id) ? o.id : undefined} className="flex scroll-mt-24 flex-col gap-4 border-t border-rule py-8" data-reveal>
       <div className="flex items-baseline justify-between gap-6">
         <h3 className="text-[22px] leading-8 lg:text-[26px]">{o.title}</h3>
         {o.cta.external ? (
@@ -81,10 +85,16 @@ export default function OfferingsPage() {
           <section
             key={g.tag}
             aria-label={`${g.title} ${g.titleItalic}`}
-            className={`flex flex-col gap-12 px-6 pb-24 lg:items-start lg:gap-16 lg:px-14 lg:pb-[120px] ${
+            className={`relative flex flex-col gap-12 px-6 pb-24 lg:items-start lg:gap-16 lg:px-14 lg:pb-[120px] ${
               gi % 2 === 1 ? "lg:flex-row-reverse" : "lg:flex-row"
             }`}
           >
+            {/* Deep-link targets (e.g. /offerings#private, /offerings#retreats) sit just above the section */}
+            {g.offers
+              .filter((o) => o.id && SECTION_ANCHORS.has(o.id))
+              .map((o) => (
+                <span key={o.id} id={o.id} aria-hidden className="absolute -top-10 left-0" />
+              ))}
             <Photo
               src={g.photo.src}
               alt={g.photo.alt}
@@ -108,6 +118,33 @@ export default function OfferingsPage() {
           </section>
         ))}
 
+        {/* Taught within his classes and private sessions; no dedicated class yet */}
+        <section
+          id="pranayama"
+          aria-labelledby="pranayama-title"
+          className="mx-6 flex scroll-mt-24 flex-col gap-8 border-t border-rule pb-24 pt-12 lg:mx-14 lg:flex-row lg:items-end lg:justify-between lg:pb-[120px]"
+        >
+          <div className="flex flex-col gap-5">
+            <p className="label text-halide" data-reveal>
+              Also taught
+            </p>
+            <h2 id="pranayama-title" data-words className="display text-[44px] leading-[48px] tracking-[-0.02em] lg:text-[56px] lg:leading-[56px]">
+              <Words text="Pranayama &" /> <Words text="Chanting." className="italic text-halide" />
+            </h2>
+          </div>
+          <div className="flex flex-col gap-5 lg:max-w-[380px] lg:items-end lg:text-right" data-reveal>
+            <p className="text-[17px] leading-[27px] text-silver">Taught within his classes and private sessions.</p>
+            <a
+              href={wa.pranayama}
+              target="_blank"
+              rel="noopener"
+              className="w-fit border border-baryta px-6 py-[18px] font-mono text-[13px] uppercase tracking-[0.12em] transition-colors hover:bg-baryta hover:text-ink"
+            >
+              Ask Jayraj ↗
+            </a>
+          </div>
+        </section>
+
         <JoiningSteps />
       </main>
 
@@ -127,6 +164,8 @@ export default function OfferingsPage() {
         </div>
         <ContactRow className="border-t border-rule" />
       </footer>
+      {/* Last, so the animations start after this page has hydrated */}
+      <Motion />
     </>
   );
 }
