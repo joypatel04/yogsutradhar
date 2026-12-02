@@ -22,7 +22,12 @@ export default function HeroSoundButton({ videoId = "hero-video", className = ""
     v.addEventListener("playing", onPlaying);
     v.addEventListener("timeupdate", onPlaying);
     v.addEventListener("volumechange", onVolume);
+    // If autoplay is refused, still offer the button so a tap can start the video.
+    const fallback = setTimeout(() => {
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setReady(true);
+    }, 3500);
     return () => {
+      clearTimeout(fallback);
       v.removeEventListener("playing", onPlaying);
       v.removeEventListener("timeupdate", onPlaying);
       v.removeEventListener("volumechange", onVolume);

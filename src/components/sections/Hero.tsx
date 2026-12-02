@@ -28,7 +28,7 @@ export default function Hero() {
             quality={85}
           />
           {/* TEST: the still above is the video's first frame, so the clip takes over seamlessly ~1s after landing */}
-          <HeroVideo id="hero-video" src="/video/practice-flow.mp4" start={2.6} />
+          <HeroVideo id="hero-video" src="/video/hero-flow-v1.mp4" />
         </div>
         <Spotlight />
         <div className="absolute inset-x-0 bottom-0 h-[240px] bg-linear-to-b from-transparent to-ink/85" />
