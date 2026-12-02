@@ -33,20 +33,28 @@ export default function Hero() {
         <Spotlight />
         <div className="absolute inset-x-0 bottom-0 h-[240px] bg-linear-to-b from-transparent to-ink/85" />
         {/* Sound toggle sits outside the faded mask so it stays crisp */}
-        <HeroSoundButton className="absolute bottom-[34%] right-6 z-10 lg:bottom-10 lg:right-14" />
+        {/* Desktop: sound toggle in the video's bottom-right corner (phones: beside the Sanskrit line below) */}
+        <div className="absolute bottom-10 right-14 z-20 hidden lg:block">
+          <HeroSoundButton />
+        </div>
       </div>
 
       <Nav />
 
       <div className="relative z-10 mt-[46svh] flex max-w-[680px] flex-col gap-6 lg:mt-0 lg:gap-7">
-        <p
-          lang="sa"
-          data-reveal
-          data-delay="0.1"
-          className="font-sanskrit text-[16px] leading-6 text-contact lg:text-[18px] lg:leading-[28px]"
-        >
-          तपस, स्वाध्याय, ईश्वर प्रणिधान
-        </p>
+        <div className="flex items-center justify-between gap-4">
+          <p
+            lang="sa"
+            data-reveal
+            data-delay="0.1"
+            className="font-sanskrit text-[16px] leading-6 text-contact lg:text-[18px] lg:leading-[28px]"
+          >
+            तपस, स्वाध्याय, ईश्वर प्रणिधान
+          </p>
+          <div className="lg:hidden">
+            <HeroSoundButton />
+          </div>
+        </div>
         <h1
           data-words
           className="display text-[64px] leading-[0.9] text-baryta sm:text-[96px] lg:text-[132px] lg:leading-[116px]"
