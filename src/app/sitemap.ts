@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const base = "https://yogsutradhar.in";
+const base = "https://www.yogsutradhar.in";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return ["", "/about", "/offerings", "/offerings/schedule", "/offerings/workshops", "/gallery", "/contact"].map((p) => ({

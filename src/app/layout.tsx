@@ -5,6 +5,7 @@ import {
   Instrument_Serif,
   Tiro_Devanagari_Sanskrit,
 } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { contact, instagramUrl } from "@/content/site";
 
@@ -22,14 +23,15 @@ const tiro = Tiro_Devanagari_Sanskrit({
   subsets: ["devanagari"],
 });
 
-const siteUrl = "https://yogsutradhar.in";
-const description =
-  "Jayraj Jadeja teaches Ashtanga Vinyasa and Hatha yoga in Gokulam, Mysore: weekday classes, weekend workshops, private sessions and retreats. Practising under Acharya Vijay Kumar since 2023.";
+// The live site redirects the bare domain to www, so every absolute link uses www
+// (link previews like WhatsApp do not follow redirects for the image).
+const siteUrl = "https://www.yogsutradhar.in";
+const description = "Hatha & Ashtanga Vinyasa yoga teacher in Gokulam, Mysore.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Ashtanga & Hatha Yoga in Mysore · Jayraj Jadeja (Yogsutradhar)",
+    default: "Jayraj Jadeja · Ashtanga & Hatha Yoga in Mysore",
     template: "%s · Jayraj Jadeja",
   },
   description,
@@ -38,12 +40,18 @@ export const metadata: Metadata = {
     type: "website",
     url: siteUrl,
     siteName: "Yogsutradhar",
-    title: "Meditation through Asana · Jayraj Jadeja",
+    title: "Jayraj Jadeja",
     description,
-    images: [{ url: "/images/hero-bhujangasana.jpg", width: 1600, height: 2000 }],
+    // Wide 1200×630 crop, ~100 KB, so WhatsApp and others show it as the big preview image.
+    images: [{ url: "/images/og-bhujangasana.jpg", width: 1200, height: 630, alt: "Jayraj Jadeja in Bhujangasana" }],
     locale: "en_IN",
   },
-  twitter: { card: "summary_large_image" },
+  twitter: {
+    card: "summary_large_image",
+    title: "Jayraj Jadeja",
+    description,
+    images: ["/images/og-bhujangasana.jpg"],
+  },
 };
 
 export const viewport: Viewport = {
@@ -111,6 +119,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         {children}
+        <Analytics />
       </body>
     </html>
   );
