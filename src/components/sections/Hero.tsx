@@ -3,6 +3,7 @@ import Nav from "@/components/Nav";
 import Words from "@/components/motion/Words";
 import Spotlight from "@/components/motion/Spotlight";
 import HeroVideo from "@/components/motion/HeroVideo";
+import HeroSoundButton from "@/components/motion/HeroSoundButton";
 import { wa } from "@/content/site";
 
 export default function Hero() {
@@ -27,10 +28,12 @@ export default function Hero() {
             quality={85}
           />
           {/* TEST: the still above is the video's first frame, so the clip takes over seamlessly ~1s after landing */}
-          <HeroVideo src="/video/practice-flow.mp4" start={2.6} />
+          <HeroVideo id="hero-video" src="/video/practice-flow.mp4" start={2.6} />
         </div>
         <Spotlight />
         <div className="absolute inset-x-0 bottom-0 h-[240px] bg-linear-to-b from-transparent to-ink/85" />
+        {/* Sound toggle sits outside the faded mask so it stays crisp */}
+        <HeroSoundButton className="absolute bottom-[34%] right-6 z-10 lg:bottom-10 lg:right-14" />
       </div>
 
       <Nav />

@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from "react";
  * then loops the whole video.
  * Skipped for visitors who prefer reduced motion (they keep the still photo).
  */
-export default function HeroVideo({ src, start = 0, delay = 1000 }: { src: string; start?: number; delay?: number }) {
+export default function HeroVideo({ id, src, start = 0, delay = 1000 }: { id?: string; src: string; start?: number; delay?: number }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [on, setOn] = useState(false);
 
@@ -36,6 +36,7 @@ export default function HeroVideo({ src, start = 0, delay = 1000 }: { src: strin
   return (
     <video
       ref={ref}
+      id={id}
       src={src}
       muted
       loop
