@@ -7,7 +7,7 @@ import {
 } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
-import { contact, instagramUrl } from "@/content/site";
+import { contact, instagramUrl, SITE_INDEXABLE } from "@/content/site";
 
 const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
@@ -35,6 +35,8 @@ export const metadata: Metadata = {
     template: "%s · Jayraj Jadeja",
   },
   description,
+  // Hidden from search until Jayraj approves the content (see SITE_INDEXABLE in content/site.ts).
+  robots: SITE_INDEXABLE ? { index: true, follow: true } : { index: false, follow: false, googleBot: { index: false, follow: false } },
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",

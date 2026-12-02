@@ -1,3 +1,9 @@
+/**
+ * Search engines. false = every page is marked "noindex" and robots.txt stops pointing at the
+ * sitemap, so Google keeps the site out of results. Flip to true once Jayraj approves the content.
+ */
+export const SITE_INDEXABLE = false;
+
 // Single source of truth for the landing page copy that changes over time.
 // Weekly schedule edits only need to happen here.
 
