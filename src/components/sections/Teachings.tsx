@@ -24,8 +24,8 @@ export default function Teachings() {
             Regular classes, workshops and retreats, across India and internationally, with personal
             guidance for every student in the room.
           </p>
-          <Link href="/offerings" className="link-underline w-fit font-mono text-[13px] uppercase tracking-[0.12em] text-baryta">
-            See all offerings →
+          <Link href="/classes" className="link-underline w-fit font-mono text-[13px] uppercase tracking-[0.12em] text-baryta">
+            Classes & workshops →
           </Link>
         </div>
       </div>

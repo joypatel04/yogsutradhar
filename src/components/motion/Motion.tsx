@@ -36,7 +36,7 @@ export default function Motion() {
 
     // Anchor links scroll smoothly through Lenis.
     const onClick = (e: MouseEvent) => {
-      // Handles "#id" and same-page "/path#id" links (e.g. /offerings#private while on /offerings).
+      // Handles "#id" and same-page "/path#id" links (e.g. /classes#private while on /classes).
       const a = (e.target as HTMLElement).closest('a[href*="#"]') as HTMLAnchorElement | null;
       if (!a) return;
       const url = new URL(a.href, window.location.href);

@@ -16,7 +16,8 @@
 
   --font-display: var(--font-instrument-serif), Georgia, serif;
   --font-sans: var(--font-geist), system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  /* TRIAL: labels in the body font (one font fewer). To go back: var(--font-geist-mono), ui-monospace, monospace */
+  --font-mono: var(--font-geist), system-ui, sans-serif;
   --font-sanskrit: var(--font-tiro), serif;
 }
 

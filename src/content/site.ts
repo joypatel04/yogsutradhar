@@ -32,7 +32,7 @@ export const wa = {
   privateSession: whatsappWith("Hi Jayraj, I'd like to book a private 1:1 session. What times are available?"),
   retreat: whatsappWith("Hi Jayraj, I'd like to invite you to teach a retreat or workshop with our community."),
   notSure: whatsappWith("Hi Jayraj, I'm not sure which class is right for me. Could you help me choose?"),
-  saveMat: whatsappWith("Hi Jayraj, I'd like to save a mat for a class this week."),
+  saveMat: whatsappWith("Hi Jayraj, I'd like to join a class this week. Which one would suit me?"),
   pranayama: whatsappWith("Hi Jayraj, I'd like to learn Pranayama and Chanting with you. How can I join?"),
   workshop: whatsappWith("Hi Jayraj, I'd like to join one of your weekend workshops. Which one would you recommend for me?"),
 };
@@ -43,7 +43,7 @@ export const mapsUrl = "https://www.google.com/maps/search/?api=1&query=Anokhi+G
 
 export const navLinks = [
   { label: "About", href: "/about" },
-  { label: "Offerings", href: "/offerings" },
+  { label: "Classes", href: "/classes" },
   { label: "Gallery", href: "/gallery" },
   { label: "Contact", href: "/contact" },
 ];

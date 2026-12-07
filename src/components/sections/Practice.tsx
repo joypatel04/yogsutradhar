@@ -6,12 +6,13 @@ export default function Practice() {
   return (
     <section
       aria-labelledby="practice-title"
-      className="flex flex-col gap-14 px-6 pb-24 pt-28 lg:flex-row lg:items-start lg:gap-20 lg:px-14 lg:pb-[140px] lg:pt-40"
+      className="flex flex-col gap-14 bg-baryta px-6 py-24 text-ink lg:flex-row lg:items-start lg:gap-20 lg:px-14 lg:py-[140px]"
     >
       <Photo
         src="/images/practice-vrschikasana.jpg"
         alt="Jayraj Jadeja in Vrschikasana, scorpion handstand, against a brick wall"
         caption="Vrschikasana"
+        captionClassName="text-halide-dark"
         className="lg:w-[600px] lg:shrink-0"
         frameClassName="aspect-[600/906]"
         position="40% 50%"
@@ -19,16 +20,17 @@ export default function Practice() {
       />
 
       <div className="flex flex-1 flex-col gap-8 lg:pt-10">
-        <p className="label text-halide" data-reveal>
+        <p className="label text-halide-dark" data-reveal>
           The practice
         </p>
         <h2 id="practice-title" data-words className="display text-[56px] leading-[0.92] sm:text-[80px] lg:text-[96px] lg:leading-[88px]">
-          <Words text="Strength," /> <Words text="held softly." className="italic text-halide" />
+          <Words text="Meditation" /> <Words text="through" className="italic text-halide-dark" />{" "}
+          <Words text="Asana." />
         </h2>
-        <p className="max-w-[520px] text-[17px] leading-7 text-silver lg:text-[18px]" data-reveal>
-          A practice built on patience: breath before shape, alignment before depth. From your
-          first sun salutation to arm balances to hip openings and deep backbends, every class moves
-          at the speed of your breath.
+        <p className="max-w-[520px] text-[17px] leading-7 text-rule lg:text-[18px]" data-reveal>
+          Every class begins with the breath and builds slowly from there. Whether it is your first
+          sun salutation or you are working towards arm balances, hip opening and deep backbends,
+          Jayraj meets you where your body is today, with patience.
         </p>
 
         <ul className="flex flex-col pt-4">
@@ -37,13 +39,13 @@ export default function Practice() {
               key={p.name}
               data-reveal
               data-delay={String(i * 0.06)}
-              className={`group flex items-baseline gap-6 border-t border-rule py-5 ${i === practices.length - 1 ? "border-b" : ""}`}
+              className={`group flex items-baseline gap-6 border-t border-ink/15 py-5 ${i === practices.length - 1 ? "border-b" : ""}`}
             >
-              <span className="w-10 shrink-0 font-mono text-xs tracking-[0.1em] text-halide">{p.num}</span>
+              <span className="w-10 shrink-0 font-mono text-xs tracking-[0.1em] text-halide-dark">{p.num}</span>
               <span className="display flex-1 text-[28px] leading-9 tracking-normal transition-transform duration-500 group-hover:translate-x-2 lg:text-[32px]">
                 {p.name}
               </span>
-              <span className="label hidden w-[200px] shrink-0 text-right tracking-[0.12em] text-halide sm:block">
+              <span className="label hidden w-[200px] shrink-0 text-right tracking-[0.12em] text-halide-dark sm:block">
                 {p.tag}
               </span>
             </li>
@@ -55,6 +57,7 @@ export default function Practice() {
             src="/images/practice-ardha-chakrasana.jpg"
             alt="Ardha Chakrasana, standing backbend"
             caption="Ardha Chakrasana"
+            captionClassName="text-halide-dark"
             frameClassName="aspect-[316/250]"
             position="50% 45%"
             sizes="(min-width: 1024px) 320px, 50vw"
@@ -63,6 +66,7 @@ export default function Practice() {
             src="/images/practice-ganda-bherundasana.jpg"
             alt="Ganda Bherundasana, chin stand"
             caption="Ganda Bherundasana"
+            captionClassName="text-halide-dark"
             frameClassName="aspect-[316/250]"
             position="50% 52%"
             sizes="(min-width: 1024px) 320px, 50vw"

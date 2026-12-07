@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { navLinks, wa } from "@/content/site";
-import { offeringSubNav } from "@/content/offerings";
 
 /** Full-screen menu for phones and tablets (the desktop nav is hidden below lg). */
 export default function MobileMenu() {
@@ -66,17 +65,6 @@ export default function MobileMenu() {
                 <Link href={l.href} className="display text-[52px] leading-[60px] tracking-[-0.02em]">
                   {l.label}
                 </Link>
-                {l.label === "Offerings" ? (
-                  <ul className="flex flex-wrap gap-x-5 gap-y-2 pb-3 pt-1">
-                    {offeringSubNav.slice(1).map((s) => (
-                      <li key={s.label}>
-                        <Link href={s.href} className="label tracking-[0.14em] text-halide">
-                          {s.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
               </li>
             ))}
           </ul>

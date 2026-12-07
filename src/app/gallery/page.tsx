@@ -75,8 +75,8 @@ export default function GalleryPage() {
             </h2>
           </div>
           <div className="flex flex-wrap gap-3 lg:shrink-0" data-reveal>
-            <Link href="/offerings" className="group flex items-center gap-10 bg-baryta px-6 py-[18px] text-ink transition-colors hover:bg-white">
-              <span className="display text-[24px] leading-7 tracking-normal">See offerings</span>
+            <Link href="/classes" className="group flex items-center gap-10 bg-baryta px-6 py-[18px] text-ink transition-colors hover:bg-white">
+              <span className="display text-[24px] leading-7 tracking-normal">See the schedule</span>
               <span className="font-mono text-xs transition-transform group-hover:translate-x-1">→</span>
             </Link>
             <a

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import Nav from "@/components/Nav";
 import Words from "@/components/motion/Words";
 import Spotlight from "@/components/motion/Spotlight";
@@ -57,27 +58,22 @@ export default function Hero() {
         </div>
         <h1
           data-words
-          className="display text-[64px] leading-[0.9] text-baryta sm:text-[96px] lg:text-[132px] lg:leading-[116px]"
+          className="-mt-4 font-sanskrit text-[24px] lg:-mt-5 leading-[1.25] text-baryta sm:text-[28px] lg:text-[32px] lg:leading-[40px]"
         >
-          <Words text="Meditation" />{" "}
-          <Words text="through" className="italic text-halide" />{" "}
-          <Words text="Asana." />
+          {/* The shloka as it is read aloud (standard Sanskrit transliteration) */}
+          <Words text="Tapas, Svādhyāya, Īśvara Praṇidhāna" />
         </h1>
         <div className="flex flex-col gap-7 pt-1" data-reveal data-delay="0.9">
-          <p className="max-w-[460px] text-[16px] leading-[26px] text-silver lg:text-[17px]">
-            Ashtanga &amp; Hatha yoga in Gokulam, Mysore. Regular classes, workshops and private
-            sessions.
-          </p>
           <div className="flex flex-wrap items-stretch gap-3">
-            <a
-              href="#schedule"
+            <Link
+              href="/classes"
               className="group flex items-center gap-8 bg-baryta px-5 py-3.5 text-ink transition-colors hover:bg-white"
             >
               <span className="display text-[22px] leading-[26px] tracking-normal">
                 This week&rsquo;s classes
               </span>
               <span className="font-mono text-xs transition-transform group-hover:translate-x-1">→</span>
-            </a>
+            </Link>
             <a
               href={wa.heroClasses}
               target="_blank"

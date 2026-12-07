@@ -62,10 +62,10 @@ export default function WeeklySchedule() {
       <div className="-mt-6 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between" data-reveal>
         <span className="label tracking-[0.12em] text-halide">All times IST · Schedule subject to change</span>
         <div className="flex gap-10">
-          <Link href="/offerings/workshops" className="link-underline font-mono text-[13px] uppercase tracking-[0.12em]">
+          <Link href="/classes#workshops" className="link-underline font-mono text-[13px] uppercase tracking-[0.12em]">
             Weekend workshops →
           </Link>
-          <Link href="/offerings/schedule" className="link-underline font-mono text-[13px] uppercase tracking-[0.12em]">
+          <Link href="/classes" className="link-underline font-mono text-[13px] uppercase tracking-[0.12em]">
             Full schedule →
           </Link>
         </div>

@@ -20,7 +20,8 @@ const instrumentSerif = Instrument_Serif({
 const tiro = Tiro_Devanagari_Sanskrit({
   variable: "--font-tiro",
   weight: "400",
-  subsets: ["devanagari"],
+  // latin-ext carries the marked letters of the transliteration (ā, ī, ś, ṇ)
+  subsets: ["devanagari", "latin", "latin-ext"],
 });
 
 // The live site redirects the bare domain to www, so every absolute link uses www

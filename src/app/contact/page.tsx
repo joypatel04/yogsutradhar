@@ -20,8 +20,6 @@ const reasons = [
 ];
 
 const channels = [
-  { k: "WhatsApp", v: contact.phoneDisplay, href: wa.general, note: "Fastest way to reach him" },
-  { k: "Call", v: contact.phoneDisplay, href: `tel:${contact.phoneE164}` },
   { k: "Email", v: contact.email, href: `mailto:${contact.email}` },
   { k: "Instagram", v: `@${contact.instagram}`, href: instagramUrl },
 ];
@@ -52,8 +50,34 @@ export default function ContactPage() {
         {/* Ways to reach him + studio */}
         <section className="grid gap-16 px-6 pb-24 lg:grid-cols-[1.2fr_1fr] lg:gap-24 lg:px-14 lg:pb-[120px]">
           <ul className="flex flex-col">
+            {/* One number, two ways to use it */}
+            <li data-reveal className="flex flex-col gap-5 border-t border-rule py-6 sm:flex-row sm:items-end sm:justify-between">
+              <span className="flex flex-col gap-1">
+                <span className="label tracking-[0.14em] text-halide">Phone</span>
+                <span className="display text-[30px] leading-9 tracking-normal sm:text-[40px] sm:leading-[46px]">
+                  {contact.phoneDisplay}
+                </span>
+                <span className="text-[14px] leading-5 text-halide">WhatsApp is the fastest way to reach him</span>
+              </span>
+              <span className="flex gap-3">
+                <a
+                  href={wa.general}
+                  target="_blank"
+                  rel="noopener"
+                  className="bg-baryta px-4 py-3 font-mono text-xs uppercase tracking-[0.12em] text-ink transition-colors hover:bg-white"
+                >
+                  WhatsApp ↗
+                </a>
+                <a
+                  href={`tel:${contact.phoneE164}`}
+                  className="border border-[#5a5a5a] px-4 py-3 font-mono text-xs uppercase tracking-[0.12em] text-baryta transition-colors hover:border-baryta"
+                >
+                  Call
+                </a>
+              </span>
+            </li>
             {channels.map((c, i) => (
-              <li key={c.k} data-reveal data-delay={String(i * 0.06)}>
+              <li key={c.k} data-reveal data-delay={String((i + 1) * 0.06)}>
                 <a
                   href={c.href}
                   target={c.href.startsWith("http") ? "_blank" : undefined}
@@ -65,7 +89,6 @@ export default function ContactPage() {
                     <span className="display text-[30px] leading-9 tracking-normal break-all transition-transform duration-500 group-hover:translate-x-2 sm:text-[40px] sm:leading-[46px]">
                       {c.v}
                     </span>
-                    {c.note ? <span className="text-[14px] leading-5 text-halide">{c.note}</span> : null}
                   </span>
                   <span className="font-mono text-sm text-halide transition-colors group-hover:text-baryta">↗</span>
                 </a>

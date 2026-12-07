@@ -30,20 +30,17 @@ export default function AboutPage() {
             className="absolute inset-0 [mask-image:linear-gradient(180deg,black_55%,transparent_100%)] lg:[mask-image:linear-gradient(90deg,transparent_0%,rgba(0,0,0,0.3)_14%,black_42%)]"
           >
             <Image
-              src="/images/about-handstand-pavilion.jpg"
-              alt="Jayraj Jadeja in a handstand variation with one leg in half lotus, framed by a carved pavilion"
+              src="/images/about-himalaya-ridge.jpg"
+              alt="Jayraj Jadeja walking along a snow ridge with the Himalayan peaks behind him"
               fill
               preload
               sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover object-[45%_80%]"
+              className="object-cover object-[50%_72%]"
             />
           </div>
-          {/* Top fade keeps the nav legible over the carved arch */}
+          {/* Top fade keeps the nav legible over the bright sky */}
           <div className="absolute inset-x-0 top-0 h-[180px] bg-linear-to-b from-ink/90 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 h-[200px] bg-linear-to-b from-transparent to-ink/80" />
-          <p className="label absolute bottom-10 right-6 hidden tracking-[0.12em] text-silver lg:right-14 lg:block" data-reveal data-delay="1.2">
-            Adho Mukha Vrksasana, variation
-          </p>
         </div>
 
         <Nav active="About" />
@@ -190,8 +187,8 @@ export default function AboutPage() {
             </h2>
           </div>
           <div className="flex flex-wrap gap-3 lg:shrink-0" data-reveal>
-            <Link href="/offerings" className="group flex items-center gap-10 bg-baryta px-6 py-[18px] text-ink transition-colors hover:bg-white">
-              <span className="display text-[24px] leading-7 tracking-normal">See offerings</span>
+            <Link href="/classes" className="group flex items-center gap-10 bg-baryta px-6 py-[18px] text-ink transition-colors hover:bg-white">
+              <span className="display text-[24px] leading-7 tracking-normal">See the schedule</span>
               <span className="font-mono text-xs transition-transform group-hover:translate-x-1">→</span>
             </Link>
             <a
