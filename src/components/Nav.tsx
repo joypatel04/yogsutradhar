@@ -9,7 +9,7 @@ const linkBase =
 export default function Nav({ active }: { active?: string }) {
   return (
     <nav aria-label="Main" className="relative z-20 flex items-center justify-between" data-reveal>
-      <div className="flex items-center gap-3.5">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:gap-3.5">
         <Link href="/" className="display text-[24px] leading-8 tracking-[-0.01em] text-baryta lg:text-[28px]">
           Jayraj Jadeja
         </Link>
@@ -19,9 +19,9 @@ export default function Nav({ active }: { active?: string }) {
           target="_blank"
           rel="noopener"
           aria-label="Yogsutradhar on Instagram"
-          className="label hidden items-center gap-1.5 pt-1 text-halide transition-colors hover:text-baryta sm:flex"
+          className="label flex items-center gap-1.5 text-halide transition-colors hover:text-baryta max-sm:!text-[10px] sm:pt-1"
         >
-          <InstagramIcon size={14} />
+          <InstagramIcon size={14} className="max-sm:size-3" />
           Yogsutradhar
         </a>
       </div>

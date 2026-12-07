@@ -62,7 +62,8 @@ export default function MobileMenu() {
           <ul className="flex flex-col gap-2">
             {navLinks.map((l) => (
               <li key={l.label}>
-                <Link href={l.href} className="display text-[52px] leading-[60px] tracking-[-0.02em]">
+                {/* Close on tap: the page may be the one already open, so the path alone cannot be relied on */}
+                <Link href={l.href} onClick={() => setOpenOn(null)} className="display text-[52px] leading-[60px] tracking-[-0.02em]">
                   {l.label}
                 </Link>
               </li>
@@ -73,6 +74,7 @@ export default function MobileMenu() {
           href={wa.general}
           target="_blank"
           rel="noopener"
+          onClick={() => setOpenOn(null)}
           className="flex items-center justify-between bg-baryta px-5 py-4 text-ink"
         >
           <span className="display text-[24px] leading-7 tracking-normal">Message Jayraj</span>
