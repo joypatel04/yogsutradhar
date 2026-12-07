@@ -1,6 +1,30 @@
+import Link from "next/link";
 import Photo from "@/components/Photo";
 import Words from "@/components/motion/Words";
-import { practices } from "@/content/site";
+import { practices, wa } from "@/content/site";
+
+/** The two main actions (moved here from the hero): the schedule and WhatsApp. */
+function Actions({ className = "" }: { className?: string }) {
+  return (
+    <div className={`flex flex-wrap items-stretch gap-3 ${className}`} data-reveal>
+      <Link
+        href="/classes"
+        className="group flex flex-1 items-center justify-between gap-8 bg-ink px-5 py-3.5 text-baryta transition-colors hover:bg-rule sm:flex-none"
+      >
+        <span className="display text-[22px] leading-[26px] tracking-normal">Weekly classes</span>
+        <span className="font-mono text-xs transition-transform group-hover:translate-x-1">→</span>
+      </Link>
+      <a
+        href={wa.heroClasses}
+        target="_blank"
+        rel="noopener"
+        className="flex items-center border border-ink px-5 py-3.5 font-mono text-xs uppercase tracking-[0.12em] text-ink transition-colors hover:bg-ink hover:text-baryta"
+      >
+        WhatsApp ↗
+      </a>
+    </div>
+  );
+}
 
 export default function Practice() {
   return (
@@ -8,16 +32,19 @@ export default function Practice() {
       aria-labelledby="practice-title"
       className="flex flex-col gap-14 bg-baryta px-6 py-24 text-ink lg:flex-row lg:items-start lg:gap-20 lg:px-14 lg:py-[140px]"
     >
-      <Photo
-        src="/images/practice-vrschikasana.jpg"
-        alt="Jayraj Jadeja in Vrschikasana, scorpion handstand, against a brick wall"
-        caption="Vrschikasana"
-        captionClassName="text-halide-dark"
-        className="lg:w-[600px] lg:shrink-0"
-        frameClassName="aspect-[600/906]"
-        position="40% 50%"
-        sizes="(min-width: 1024px) 600px, 100vw"
-      />
+      <div className="flex flex-col gap-10 lg:w-[600px] lg:shrink-0">
+        <Photo
+          src="/images/practice-vrschikasana.jpg"
+          alt="Jayraj Jadeja in Vrschikasana, scorpion handstand, against a brick wall"
+          caption="Vrschikasana"
+          captionClassName="text-halide-dark"
+          frameClassName="aspect-[600/906]"
+          position="40% 50%"
+          sizes="(min-width: 1024px) 600px, 100vw"
+        />
+        {/* Desktop: the two buttons fill the space under the photo */}
+        <Actions className="hidden lg:flex" />
+      </div>
 
       <div className="flex flex-1 flex-col gap-8 lg:pt-10">
         <p className="label text-halide-dark" data-reveal>
@@ -32,6 +59,8 @@ export default function Practice() {
           sun salutation or you are working towards arm balances, hip opening and deep backbends,
           Jayraj meets you where your body is today, with patience.
         </p>
+        {/* Phones: the same buttons, right after the intro */}
+        <Actions className="lg:hidden" />
 
         <ul className="flex flex-col pt-4">
           {practices.map((p, i) => (

@@ -21,21 +21,17 @@ export default function ContactRow({ className = "", light = false }: { classNam
         {contact.email}
       </a>
       <span className={`label leading-[18px] tracking-[0.14em] ${light ? "text-rule" : "text-silver"}`}>{contact.location}</span>
-      {/* Year, with the site credit tucked directly under it */}
-      <span className={`label relative flex flex-col gap-1 leading-[18px] tracking-[0.14em] ${light ? "text-halide-dark" : "text-halide"}`}>
-        <span>© 2026</span>
-        {/* Reads as the second line of the year: same grey, a size smaller. On desktop it hangs under the year. */}
-        <a
-          href="https://www.instagram.com/__joypatel/"
-          target="_blank"
-          rel="noopener"
-          className={`whitespace-nowrap text-[10px] leading-4 transition-colors lg:absolute lg:right-0 lg:top-full lg:pt-1 ${
-            light ? "hover:text-ink" : "hover:text-baryta"
-          }`}
-        >
-          Site by <span className="underline decoration-1 underline-offset-[3px]">@__joypatel</span> ↗
-        </a>
-      </span>
+      {/* Site credit: the last, quietest item in the line */}
+      <a
+        href="https://www.instagram.com/__joypatel/"
+        target="_blank"
+        rel="noopener"
+        className={`label whitespace-nowrap !text-[10px] leading-[18px] tracking-[0.14em] transition-colors ${
+          light ? "text-halide-dark hover:text-ink" : "text-halide hover:text-baryta"
+        }`}
+      >
+        Designed by <span className="underline decoration-1 underline-offset-[3px]">@__joypatel</span> ↗
+      </a>
     </address>
   );
 }

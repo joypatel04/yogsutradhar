@@ -1,11 +1,9 @@
 import Image from "next/image";
-import Link from "next/link";
 import Nav from "@/components/Nav";
 import Words from "@/components/motion/Words";
 import Spotlight from "@/components/motion/Spotlight";
 import HeroVideo from "@/components/motion/HeroVideo";
 import HeroSoundButton from "@/components/motion/HeroSoundButton";
-import { wa } from "@/content/site";
 
 export default function Hero() {
   return (
@@ -13,11 +11,11 @@ export default function Hero() {
       data-hero
       className="relative flex min-h-[100svh] flex-col justify-between overflow-clip px-6 py-8 lg:h-[900px] lg:min-h-0 lg:px-14 lg:py-10"
     >
-      {/* Photograph — right half on desktop, top band on mobile */}
-      <div className="absolute inset-x-0 top-0 h-[62svh] lg:inset-y-0 lg:left-1/2 lg:right-0 lg:h-auto">
+      {/* Photograph — right half on desktop; on phones most of the screen, fading to black where the text sits */}
+      <div className="absolute inset-x-0 top-0 h-[84svh] lg:inset-y-0 lg:left-1/2 lg:right-0 lg:h-auto">
         <div
           data-develop
-          className="absolute inset-0 [mask-image:linear-gradient(180deg,black_55%,transparent_100%)] lg:[mask-image:linear-gradient(90deg,transparent_0%,rgba(0,0,0,0.15)_12%,rgba(0,0,0,0.55)_28%,black_48%)]"
+          className="absolute inset-0 [mask-image:linear-gradient(180deg,black_68%,transparent_100%)] lg:[mask-image:linear-gradient(90deg,transparent_0%,rgba(0,0,0,0.15)_12%,rgba(0,0,0,0.55)_28%,black_48%)]"
         >
           <Image
             src="/images/practice-flow-smile.jpg"
@@ -63,27 +61,6 @@ export default function Hero() {
           {/* The shloka as it is read aloud (standard Sanskrit transliteration) */}
           <Words text="Tapas, Svādhyāya, Īśvara Praṇidhāna" />
         </h1>
-        <div className="flex flex-col gap-7 pt-1" data-reveal data-delay="0.9">
-          <div className="flex flex-wrap items-stretch gap-3">
-            <Link
-              href="/classes"
-              className="group flex items-center gap-8 bg-baryta px-5 py-3.5 text-ink transition-colors hover:bg-white"
-            >
-              <span className="display text-[22px] leading-[26px] tracking-normal">
-                This week&rsquo;s classes
-              </span>
-              <span className="font-mono text-xs transition-transform group-hover:translate-x-1">→</span>
-            </Link>
-            <a
-              href={wa.heroClasses}
-              target="_blank"
-              rel="noopener"
-              className="flex items-center border border-[#5a5a5a] px-5 py-3.5 font-mono text-xs uppercase tracking-[0.12em] text-baryta transition-colors hover:border-baryta"
-            >
-              WhatsApp ↗
-            </a>
-          </div>
-        </div>
       </div>
     </header>
   );

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { instagramUrl, navLinks, wa } from "@/content/site";
+import { instagramUrl, navLinks } from "@/content/site";
 import InstagramIcon from "@/components/InstagramIcon";
 import MobileMenu from "@/components/MobileMenu";
 
@@ -39,14 +39,6 @@ export default function Nav({ active }: { active?: string }) {
             );
           })}
         </ul>
-        <a
-          href={wa.general}
-          target="_blank"
-          rel="noopener"
-          className="hidden font-mono text-[13px] uppercase leading-4 tracking-[0.14em] text-baryta lg:inline"
-        >
-          Book on WhatsApp ↗
-        </a>
         <MobileMenu />
       </div>
     </nav>
